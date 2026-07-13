@@ -1,5 +1,13 @@
 @php
     $projects = [
+        'over-watch' => [
+            'url' => 'https://over-watch.co',
+            'image' => 'overwatch.png',
+            'title' => 'Overwatch',
+            'description' => 'Manage projects, organize tickets, and ship faster from one simple command center',
+            'color' => 'group-hover:text-violet-400 group-active:text-violet-400 group-focus:text-violet-400',
+            'technologies' => ['Tailwind', 'Alpine.js', 'Laravel', 'Livewire'],
+        ],
         'audio-archive' => [
             'url' => 'https://audio-archive.app',
             'image' => 'audio-archive.png',
@@ -35,9 +43,18 @@
     <div class="border-y mx-auto relative border-zinc-600/50">
         <div class="bg-points absolute -z-10 inset-0 opacity-60 mask-radial-to-100% mask-radial-at-center"></div>
 
-        <div class="mx-auto grid grid-cols-1 lg:grid-cols-3">
+        <div class="mx-auto grid grid-cols-1 lg:grid-cols-2">
             @foreach ($projects as $project)
-                <div class="flex h-full border-b border-zinc-600/50 p-5 last:border-b-0 lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <div
+                    @class([
+                        'flex h-full p-5 border-b border-zinc-600/50 last:border-b-0 lg:border-b',
+                        'lg:pl-13' => $loop->odd,
+                        'lg:pr-13' => $loop->even,
+                        'lg:border-r' => $loop->odd,
+                        'lg:border-r-0' => $loop->even,
+                        'lg:border-b-0' => $loop->iteration > 2,
+                    ])
+                >
                     <a
                         href="{{ $project['url'] }}"
                         target="_blank"
