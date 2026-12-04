@@ -33,12 +33,6 @@
         <meta property="og:image:height" content="630">
         <meta property="og:image:alt" content="Nick Dillon — Building practical tools for real problems.">
 
-        <meta property="og:image" content="{{ asset('og-square.png') }}?v={{ filemtime(public_path('og-square.png')) }}">
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="1200">
-        <meta property="og:image:alt" content="Nick Dillon — Building practical tools for real problems.">
-
         <meta name="twitter:card" content="summary_large_image">
         <meta name="twitter:image" content="{{ asset('og.png') }}?v={{ filemtime(public_path('og.png')) }}">
         <meta name="twitter:image:alt" content="Nick Dillon — Building practical tools for real problems.">
