@@ -1,27 +1,24 @@
 @php
     $socials = [
-        'x' => [
-            'link' => 'https://x.com/nickhdillon',
-            'icon' => 'fab-x-twitter',
-        ],
         'github' => [
             'link' => 'https://github.com/nickhdillon',
-            'icon' => 'fab-github',
+            'label' => 'GitHub',
         ],
         'linkedIn' => [
             'link' => 'https://www.linkedin.com/in/nickhdillon',
-            'icon' => 'fab-linkedin',
+            'label' => 'LinkedIn',
+        ],
+        'x' => [
+            'link' => 'https://x.com/nickhdillon',
+            'label' => 'X',
         ],
     ];
 @endphp
 
-<div class="flex space-x-3">
+<div class="flex gap-5 font-code text-[12px] text-muted">
     @foreach ($socials as $social)
-        <div class="ml-0 duration-300 ease-in-out hover:scale-125">
-            <a href="{{ $social['link'] }}" target="_blank">
-                <x-dynamic-component :component="$social['icon']"
-                    class="w-6 h-6 text-white duration-300 ease-in-out hover:text-accent" />
-            </a>
-        </div>
+        <a href="{{ $social['link'] }}" target="_blank" class="transition-colors hover:text-ink">
+            {{ $social['label'] }} ↗
+        </a>
     @endforeach
 </div>

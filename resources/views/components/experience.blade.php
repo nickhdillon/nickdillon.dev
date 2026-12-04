@@ -22,7 +22,6 @@
         [
             'url' => 'http://graymedia.com/',
             'company' => 'Gray Media',
-            'image' => 'gray-logo.png',
             'positions' => [
                 [
                     'title' => 'Associate Software Developer',
@@ -43,7 +42,6 @@
         [
             'url' => 'https://www.buildonline.io',
             'company' => 'Build Online',
-            'image' => 'build-online.png',
             'positions' => [
                 [
                     'title' => 'Full Stack Developer',
@@ -56,113 +54,62 @@
         ],
     ];
 
-    $experiences = collect($experiences)
-        ->map(function (array $experience) use ($calculate_duration, $timezone): array {
-            $start_dates = collect($experience['positions'])
-                ->pluck('start_date')
-                ->map(fn(string $date): Carbon => Carbon::parse($date, $timezone));
-
-            $end_dates = collect($experience['positions'])
-                ->pluck('end_date')
-                ->map(function (?string $date) use ($timezone): Carbon {
-                    return $date ? Carbon::parse($date, $timezone) : Carbon::now($timezone);
-                });
-
-            $earliest = $start_dates->min();
-            $latest = $end_dates->max();
-
-            $experience['total_duration'] = $calculate_duration($earliest, $latest);
-
-            return $experience;
-        });
+    $positions = collect($experiences)->flatMap(
+        fn (array $experience): array => collect($experience['positions'])
+            ->map(fn (array $position): array => [
+                ...$position,
+                'company' => $experience['company'],
+                'url' => $experience['url'],
+            ])
+            ->all()
+    );
 @endphp
 
-<div id="experience" class="mt-32 sm:mt-40 text-zinc-50 scroll-mt-24">
-    <flux:heading class="w-9/12 leading-9 mx-auto text-[20px]! font-medium text-center mb-7">
-        Experience
-    </flux:heading>
+<section id="work" class="pt-30">
+    <x-eyebrow number="01" label="Work" />
 
-    <div class="border-y mx-auto relative border-zinc-600/50">
-        <div class="bg-points absolute -z-10 inset-0 mask-radial-to-100% mask-radial-at-center"></div>
+    <h2 class="mt-3.5 text-[28px] font-semibold tracking-[-0.02em]">
+        Where I've worked
+    </h2>
 
-        <div class="w-11/12 flex bg-[#0C0C0C] md:max-w-xl mx-auto relative border-x border-zinc-600/50 text-zinc-50">
-            <flux:icon.square class="absolute top-0 left-0 -translate-x-[58%] -translate-y-[58%] fill-zinc-500 stroke-zinc-500 size-1.5" />
-            <flux:icon.square class="absolute top-0 right-0 translate-x-[58%] -translate-y-[58%] fill-zinc-500 stroke-zinc-500 size-1.5" />
-            <flux:icon.square class="absolute bottom-0 left-0 -translate-x-[58%] translate-y-[58%] fill-zinc-500 stroke-zinc-500 size-1.5" />
-            <flux:icon.square class="absolute bottom-0 right-0 translate-x-[58%] translate-y-[58%] fill-zinc-500 stroke-zinc-500 size-1.5" />
+    <ol class="mt-11">
+        @foreach ($positions as $position)
+            <li class="group grid grid-cols-[24px_minmax(0,1fr)] items-start sm:grid-cols-[200px_48px_1fr]">
+                <div class="hidden pt-1.5 text-right font-code text-[12px] leading-[1.7] text-muted sm:block">
+                    {{ $position['time'] }}
 
-            <ul class="space-y-8 p-5 flex flex-col">
-                @foreach ($experiences as $experience)
-                    <li>
-                        <div class="flex items-center">
-                            <flux:avatar src="{{ asset($experience['image']) }}"
-                                class="p-2 bg-zinc-800/10 after:inset-ring-[1.5px]! after:inset-ring-zinc-600/50!" />
+                    <small class="block text-[11px] text-dim">
+                        {{ $position['duration'] }}
+                    </small>
+                </div>
 
-                            <div class="flex pl-4 -space-y-1 flex-col">
-                                <a class="duration-200 ease-in-out cursor-pointer hover:text-zinc-400"
-                                    href="{{ $experience['url'] }}" target="_blank">
-                                    <h1 class="text-md font-medium">
-                                        {{ $experience['company'] }}
-                                    </h1>
-                                </a>
+                <div class="relative flex justify-center self-stretch before:absolute before:inset-y-0 before:left-1/2 before:w-px before:bg-rule group-first:before:top-3 group-last:before:bottom-auto group-last:before:h-3">
+                    <span
+                        @class([
+                            'relative mt-[7px] size-[11px] border',
+                            'border-ember bg-ember shadow-[0_0_0_5px_rgb(255_106_61/0.16)]' => ! $position['end_date'],
+                            'border-[#4a4844] bg-page' => $position['end_date'],
+                        ])
+                    ></span>
+                </div>
 
-                                @if (count($experience['positions']) === 1)   
-                                    <h2 class="text-xs sm:text-sm">
-                                        {{ $experience['positions'][0]['title'] }}
-                                    </h2>
-                                @else
-                                    <h2 class="text-xs sm:text-sm">
-                                        {{ $experience['total_duration'] }}
-                                    </h2>
-                                @endif
-                            </div>
-                        </div>
+                <div class="pb-8 pl-3 group-last:pb-0 sm:pb-11 sm:pl-2">
+                    <h3 class="text-[17px] font-semibold tracking-[-0.02em] sm:text-[20px]">
+                        {{ $position['title'] }}
+                    </h3>
 
-                        <div class="font-normal -mt-1 sm:mt-auto text-white/70 text-[11px] sm:text-xs -tracking-[0.01em] sm:tracking-normal pl-14">
-                            @if (count($experience['positions']) === 1)
-                                <p>
-                                    {{ $experience['positions'][0]['time'] }}
-                                    <span>•</span>
-                                    {{ $experience['total_duration'] }}
-                                </p>
-                            @endif
-                        </div>
+                    <div class="mt-0.5 text-[15px] text-body">
+                        at
+                        <a href="{{ $position['url'] }}" target="_blank" class="font-medium text-ink transition-colors hover:text-ember">
+                            {{ $position['company'] }}
+                        </a>
+                    </div>
 
-                        @if (count($experience['positions']) > 1) 
-                            <div class="pl-5 mt-3 flex flex-col space-y-5">
-                                <flux:timeline
-                                    class="[--flux-timeline-item-gap:1.5rem] [--flux-timeline-content-gap:2.1rem] sm:[--flux-timeline-content-gap:2rem]"
-                                    align="start"
-                                >
-                                    @foreach ($experience['positions'] as $position)
-                                        <flux:timeline.item size="sm" class="-ml-0.5">
-                                            <flux:timeline.indicator variant="bare">
-                                                <flux:icon.square class="fill-zinc-500 stroke-zinc-500 size-1.5" />
-                                            </flux:timeline.indicator>
-
-                                            <flux:timeline.content>
-                                                <flux:text class="text-zinc-50 text-xs sm:text-sm -tracking-[0.01em] sm:tracking-normal">
-                                                    {{ $position['title'] }}
-                                                </flux:text>
-
-                                                <flux:text class="text-[11px] sm:text-xs -tracking-[0.01em] sm:tracking-normal">
-                                                    {{ $position['time'] }}
-
-                                                    @if ($position['duration'])
-                                                        <span>•</span>
-                                                    @endif
-
-                                                    {{ $position['duration'] }}
-                                                </flux:text>
-                                            </flux:timeline.content>
-                                        </flux:timeline.item>
-                                    @endforeach
-                                </flux:timeline>
-                            </div>                     
-                        @endif
-                    </li>
-                @endforeach
-            </ul>
-        </div>
-    </div>
-</div>
+                    <div class="mt-1 font-code text-[11px] text-muted sm:hidden">
+                        {{ $position['time'] }} · <span class="text-dim">{{ $position['duration'] }}</span>
+                    </div>
+                </div>
+            </li>
+        @endforeach
+    </ol>
+</section>

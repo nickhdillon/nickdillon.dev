@@ -37,19 +37,26 @@ new class extends Component {
 
 <div x-init="() => document.documentElement.classList.add('dark')">
     <flux:modal.trigger name="contact-form">
-        <x-sentry-button color="red">Send me a message!</x-sentry-button>
+        <x-ember-button>Send me a message</x-ember-button>
     </flux:modal.trigger>
 
-    <flux:modal name="contact-form" class="w-86 sm:w-full ring-zinc-600/50! text-left">
-        <form wire:submit='sendEmail' class="space-y-6">
-            <flux:heading size="lg" class="font-semibold -mt-1!">
-                Contact Me
-            </flux:heading>
+    <flux:modal
+        name="contact-form"
+        class="w-[calc(100vw-2.5rem)] max-w-120 rounded-[22px]! ring-rule! bg-[radial-gradient(480px_220px_at_100%_100%,rgb(255_106_61/0.10),transparent_70%)] p-8! text-left font-body text-ink shadow-[0_24px_64px_rgb(0_0_0/0.5)]!"
+    >
+        <form wire:submit="sendEmail" class="space-y-5">
+            <div>
+                <x-eyebrow label="Contact" />
+
+                <h2 class="mt-3.5 text-[28px] leading-[1.15] font-semibold tracking-[-0.02em]">
+                    Send me a message
+                </h2>
+            </div>
 
             <flux:field>
                 <flux:label>Name</flux:label>
 
-                <flux:input type="text" wire:model='name' autocomplete="name" />
+                <flux:input type="text" wire:model="name" autocomplete="name" />
 
                 <flux:error name="name" />
             </flux:field>
@@ -57,7 +64,7 @@ new class extends Component {
             <flux:field>
                 <flux:label>Email</flux:label>
 
-                <flux:input type="email" wire:model='email' autocomplete="email" />
+                <flux:input type="email" wire:model="email" autocomplete="email" />
 
                 <flux:error name="email" />
             </flux:field>
@@ -65,15 +72,23 @@ new class extends Component {
             <flux:field>
                 <flux:label>Message</flux:label>
 
-                <flux:textarea rows="5" wire:model='message' />
+                <flux:textarea rows="5" wire:model="message" />
 
                 <flux:error name="message" />
             </flux:field>
 
-            <div class="flex">
-                <flux:spacer />
+            <div class="flex items-center justify-end gap-6 pt-1">
+                <flux:modal.close>
+                    <button type="button" class="cursor-pointer font-code text-[12px] text-muted transition-colors hover:text-ink">
+                        Cancel
+                    </button>
+                </flux:modal.close>
 
-                <x-sentry-button size="sm" type="submit" color="red">Send</x-sentry-button>
+                <x-ember-button type="submit" wire:loading.attr="disabled" wire:target="sendEmail">
+                    <span wire:loading.remove wire:target="sendEmail">Send message</span>
+
+                    <span wire:loading wire:target="sendEmail">Sending…</span>
+                </x-ember-button>
             </div>
         </form>
     </flux:modal>
