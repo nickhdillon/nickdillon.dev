@@ -24,12 +24,12 @@
             'color' => 'group-hover:text-[#FFB900] group-focus-visible:text-[#FFB900]',
             'technologies' => ['Tailwind CSS', 'Alpine.js', 'Livewire', 'Laravel'],
         ],
-        'movie-vault' => [
-            'url' => 'https://movie-vault.app',
-            'image' => 'movie-vault.png',
-            'title' => 'Movie Vault',
-            'description' => 'Keep a list of the movies and shows you own, and a wishlist of the ones you want.',
-            'color' => 'group-hover:text-[#3073E8] group-focus-visible:text-[#3073E8]',
+        'before-you-buy' => [
+            'url' => 'https://beforeyoubuy.cc',
+            'image' => 'beforeyoubuy.png',
+            'title' => 'Before You Buy',
+            'description' => 'Keep track of what you and the people you care about already own before buying something twice.',
+            'color' => 'group-hover:text-orange-600 group-focus-visible:text-orange-600',
             'technologies' => ['Tailwind CSS', 'Alpine.js', 'Livewire', 'Laravel'],
         ],
     ];
